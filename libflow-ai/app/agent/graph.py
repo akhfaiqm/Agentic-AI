@@ -13,6 +13,7 @@ from app.agent.schemas import (
     BorrowBookInput,
     CheckRoomInput,
     MemberStatusInput,
+    MyLoansInput,
     PolicySearchInput,
     RenewLoanInput,
     SearchBooksInput,
@@ -63,6 +64,18 @@ TOOL_DEFINITIONS: list[dict[str, Any]] = [
             "name": "renew_book_loan",
             "description": "Perpanjang masa pinjam buku aktif sebanyak 1 kali (7 hari).",
             "parameters": RenewLoanInput.model_json_schema(),
+        },
+    },
+        {
+        "type": "function",
+        "function": {
+            "name": "list_my_loans",
+            "description": (
+                "Tampilkan daftar buku yang sedang "
+                "dipinjam anggota beserta tanggal "
+                "jatuh tempo dan kode transaksinya."
+            ),
+            "parameters": MyLoansInput.model_json_schema(),
         },
     },
     {
@@ -196,6 +209,12 @@ def _dispatch_tool(
                     )
                     pdf_url = res.get("pdf_url")
                     result = res
+                    
+        elif name == "list_my_loans":
+            args = MyLoansInput.model_validate(parsed_json)
+            loans = library_service.list_loans(nim=args.nim)
+            result = {"loans": [l for l in loans
+                                if l["status"] == "ACTIVE"]}
 
         elif name == "renew_book_loan":
             args = RenewLoanInput.model_validate(parsed_json)
