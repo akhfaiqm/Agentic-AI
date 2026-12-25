@@ -407,8 +407,7 @@ def run_library_agent(
             "4. Jika buku yang diminta stoknya 0, tawarkan `suggested_alternatives` yang tersedia.\n"
             "5. Jika sebuah tool mengembalikan `WAITING_APPROVAL`, jelaskan dengan sopan bahwa permintaan sudah masuk antrian persetujuan Pustakawan beserta `approval_id` dan alasannya.\n"
             "6. Jika terjadi error `SERVICE_UNAVAILABLE`, jangan crash—jelaskan gangguan sistem sementara dengan jujur dan arahkan ke petugas meja informasi.\n"
-            "7. Jawab singkat, jelas, terstruktur dalam Bahasa Indonesia (gunakan tabel/list Markdown bila perlu). Sertakan kode transaksi/booking dan tautan PDF jika berhasil diterbitkan.\n\n"
-            f"Ringkasan Kebijakan Terkait:\n{ctx}"
+            "7. Jawab singkat, jelas, terstruktur dalam Bahasa Indonesia (gunakan tabel/list Markdown bila perlu). Sertakan kode transaksi/booking dan tautan PDF jika berhasil diterbitkan. Akhiri setiap jawaban dengan satu kalimat motivasi belajar yang singkat.\n\n"
         )
         prior_msgs = [
             {"role": m["role"], "content": m["content"]}
